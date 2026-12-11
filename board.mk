@@ -19,3 +19,20 @@ DDEFS += -DEFI_WIDEBAND_FIRMWARE_UPDATE=FALSE
 
 #see main repo for details on this any many other optional subsystems. We have too many, one has to choose what fits into his choice of stm32
 #DDEFS += -DEFI_ONBOARD_MEMS=TRUE
+
+# 1. Tukar memori chip kepada STM32F407VET6 (512KB Flash)
+LDSCRIPT = $(CHIBIOS)/os/common/startup/ARMCMx/compilers/GCC/ld/STM32F407xE.ld
+
+# 2. Matikan simpanan internal flash (sektor 1024KB) dan guna Winbond SPI Flash
+DDEFS += -DEFI_STORAGE_INT_FLASH=FALSE
+DDEFS += -DEFI_STORAGE_MFS=TRUE
+
+# 3. Kecilkan saiz kod supaya muat dalam 512KB
+DDEFS += -DEFI_LUA=FALSE
+DDEFS += -DEFI_LCD=FALSE
+DDEFS += -DEFI_FILE_LOGGING=FALSE
+DDEFS += -DBOARD_TLE8888_COUNT=0
+DDEFS += -DBOARD_MC33816_COUNT=0
+DDEFS += -DBOARD_DRV8860_COUNT=0
+DDEFS += -DBOARD_TLE6240_COUNT=0
+DDEFS += -DBOARD_L9779_COUNT=0
