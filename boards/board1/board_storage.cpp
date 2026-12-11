@@ -18,29 +18,27 @@
 static NO_CACHE SNORDriver snor1;
 
 static const SPIConfig spiCfg = {
-    .circular = false,
-    .slave = false,
-    .data_cb = nullptr,
-    .error_cb = nullptr,
-    .ssport = EFI_FLASH_SPI_CS_GPIO,
-    .sspad = EFI_FLASH_SPI_CS_PIN,
-    .cr1 = SPI_CR1_BR_1 | SPI_CR1_CPOL | SPI_CR1_CPHA,
-    .cr2 = 0
+    false,
+    nullptr,
+    EFI_FLASH_SPI_CS_GPIO,
+    EFI_FLASH_SPI_CS_PIN,
+    SPI_CR1_BR_1 | SPI_CR1_CPOL | SPI_CR1_CPHA,
+    0
 };
 
 static const SNORConfig snorCfg = {
-    .busp = &EFI_FLASH_SPID,
-    .buscfg = &spiCfg
+    &EFI_FLASH_SPID,
+    &spiCfg
 };
 
 static const MFSConfig mfsCfg = {
-    .flashp = (BaseFlash *)&snor1,
-    .erased = 0xFFFFFFFFU,
-    .bank_size = 64 * 1024U,
-    .bank0_start = 0U,
-    .bank0_sectors = 16U,
-    .bank1_start = 16U,
-    .bank1_sectors = 16U
+    (BaseFlash *)&snor1,
+    0xFFFFFFFFU,
+    64 * 1024U,
+    0U,
+    16U,
+    16U,
+    16U
 };
 
 const MFSConfig *boardGetMfsConfig() {
